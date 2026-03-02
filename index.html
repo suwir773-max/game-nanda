@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Game Quiz Web Programming</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #2193b0, #6dd5ed);
+            text-align: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 15px;
+            width: 500px;
+            margin: auto;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #2193b0;
+            color: white;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #176582;
+        }
+
+        #nextBtn {
+            background: green;
+            display: none;
+        }
+
+        #score {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎮 Game Quiz Web Programming</h1>
+
+<div class="container">
+    <h2 id="question">Pertanyaan muncul di sini</h2>
+    <div id="answer-buttons"></div>
+    <button id="nextBtn">Soal Berikutnya</button>
+    <p id="score"></p>
+</div>
+
+<script>
+const questions = [
+    {
+        question: "Apa kepanjangan dari HTML?",
+        answers: [
+            { text: "Hyper Text Markup Language", correct: true },
+            { text: "High Text Machine Language", correct: false },
+            { text: "Hyperlinks Text Management Language", correct: false },
+            { text: "Home Tool Markup Language", correct: false }
+        ]
+    },
+    {
+        question: "CSS digunakan untuk?",
+        answers: [
+            { text: "Membuat database", correct: false },
+            { text: "Mengatur tampilan website", correct: true },
+            { text: "Membuat server", correct: false },
+            { text: "Menghubungkan ke internet", correct: false }
+        ]
+    },
+    {
+        question: "JavaScript digunakan untuk?",
+        answers: [
+            { text: "Membuat website menjadi interaktif", correct: true },
+            { text: "Mengatur warna teks saja", correct: false },
+            { text: "Menyimpan file offline", correct: false },
+            { text: "Menghapus HTML", correct: false }
+        ]
+    },
+    {
+        question: "Tag untuk membuat link di HTML adalah?",
+        answers: [
+            { text: "<link>", correct: false },
+            { text: "<a>", correct: true },
+            { text: "<href>", correct: false },
+            { text: "<url>", correct: false }
+        ]
+    }
+];
+
+const questionElement = document.getElementById("question");
+const answerButtons = document.getElementById("answer-buttons");
+const nextButton = document.getElementById("nextBtn");
+const scoreElement = document.getElementById("score");
+
+let currentQuestionIndex = 0;
+let score = 0;
+
+function startGame() {
+    currentQuestionIndex = 0;
+    score = 0;
+    nextButton.style.display = "none";
+    showQuestion();
+}
+
+function showQuestion() {
+    resetState();
+    let currentQuestion = questions[currentQuestionIndex];
+    questionElement.innerHTML = currentQuestion.question;
+
+    currentQuestion.answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.innerHTML = answer.text;
+        button.addEventListener("click", () => selectAnswer(answer.correct));
+        answerButtons.appendChild(button);
+    });
+}
+
+function resetState() {
+    nextButton.style.display = "none";
+    answerButtons.innerHTML = "";
+}
+
+function selectAnswer(correct) {
+    if (correct) {
+        score++;
+        alert("Jawaban Benar! ✅");
+    } else {
+        alert("Jawaban Salah! ❌");
+    }
+    nextButton.style.display = "block";
+}
+
+function showScore() {
+    resetState();
+    questionElement.innerHTML = "Game Selesai 🎉";
+    scoreElement.innerHTML = "Skor Anda: " + score + " dari " + questions.length;
+    nextButton.innerHTML = "Main Lagi";
+    nextButton.style.display = "block";
+    nextButton.onclick = startGame;
+}
+
+nextButton.addEventListener("click", () => {
+    currentQuestionIndex++;
+    if (currentQuestionIndex < questions.length) {
+        showQuestion();
+    } else {
+        showScore();
+    }
+});
+
+startGame();
+</script>
+
+</body>
+</html>
